@@ -35,6 +35,26 @@ return {
 						end,
 					},
 
+					RGB_color = {
+						pattern = "RGB%(%s*%d+%s*,%s*%d+%s*,%s*%d+%s*%)",
+						group = function(_, match)
+							-- Extract RGB values from the match
+							local r, g, b = match:match("RGB%(%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*%)")
+							r, g, b = tonumber(r), tonumber(g), tonumber(b)
+
+							-- Validate RGB values are in proper range
+							if not r or not g or not b or r > 255 or g > 255 or b > 255 then
+								return nil
+							end
+
+							-- Convert RGB to hex color
+							local hex = string.format("#%02x%02x%02x", r, g, b)
+
+							-- Use mini.hipatterns' built-in function to compute the highlight group
+							return hipatterns.compute_hex_color_group(hex, "bg")
+						end,
+					},
+
 					-- Highlight rgba() colors (alpha channel is ignored)
 					rgba_color = {
 						pattern = "rgba%(%s*%d+%s*,%s*%d+%s*,%s*%d+%s*,%s*[%d%.]+%s*%)",
