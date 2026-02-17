@@ -11,15 +11,15 @@
 2.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/dheeman/nvim-config.git ~/.config/nvim
+    git clone https://github.com/dheemansa/init.nvim.git ~/.config/nvim
     ```
 
 3.  **Install dependencies:** Make sure you have `ripgrep`, `yazi` and `fd` installed.
     - `ripgrep` is used by `telescope.nvim` for `live_grep`.
     - `fd` and `yazi` is used by `yazi.nvim`.
 
-4.  **Set Nerd Font:** For the icons to render correctly, please set a
-    [Nerd Font](https://www.nerdfonts.com/) in your terminal.
+4.  **Set Nerd Font:** For the icons to render correctly, please set a [Nerd Font](https://www.nerdfonts.com/) in your
+    terminal.
 
 ## Screenshots
 
