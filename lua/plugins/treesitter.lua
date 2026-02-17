@@ -4,6 +4,7 @@ return {
 		event = { "BufReadPost", "BufNewFile" },
 		cmd = { "TSInstall", "TSBufEnable", "TSModuleInfo" },
 		build = ":TSUpdate",
+		branch = "master",
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter-textobjects",
 		},
