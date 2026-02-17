@@ -7,7 +7,7 @@ return {
 				auto_delete_completed_after_24h = true,
 			})
 		end,
-		cmd = { "TodoMenu", "TodoList" },
+		-- cmd = { "TodoMenu", "TodoList" },
 	},
 	{
 		"floaterminal",
