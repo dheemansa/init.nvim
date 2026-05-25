@@ -41,6 +41,7 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter-textobjects",
 		branch = "main",
+		lazy = true,
 		init = function()
 			-- Disable entire built-in ftplugin mappings to avoid conflicts (recommended by main branch)
 			vim.g.no_plugin_maps = true

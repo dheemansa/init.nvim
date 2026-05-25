@@ -3,8 +3,34 @@ return {
 		"nvim-mini/mini.hipatterns",
 		event = { "BufReadPost", "BufNewFile" },
 		opts = function()
-			local hipatterns = require("mini.hipatterns")
-			return {
+		local hipatterns = require("mini.hipatterns")
+		
+		-- Helper function to convert HSL to RGB
+		local function hsl_to_rgb(h, s, l)
+			if s == 0 then
+				return l, l, l
+			end
+
+			local function hue_to_rgb(p, q, t)
+				if t < 0 then t = t + 1 end
+				if t > 1 then t = t - 1 end
+				if t < 1 / 6 then return p + (q - p) * 6 * t end
+				if t < 1 / 2 then return q end
+				if t < 2 / 3 then return p + (q - p) * (2 / 3 - t) * 6 end
+				return p
+			end
+
+			local q = l < 0.5 and l * (1 + s) or l + s - l * s
+			local p = 2 * l - q
+
+			local r = hue_to_rgb(p, q, h / 360 + 1 / 3)
+			local g = hue_to_rgb(p, q, h / 360)
+			local b = hue_to_rgb(p, q, h / 360 - 1 / 3)
+			
+			return r, g, b
+		end
+
+		return {
 				highlighters = {
 					fixme = { pattern = "%s*()%f[%w]FIXME%f[%W].*", group = "MiniHipatternsFixme" },
 					hack = { pattern = "%s*()%f[%w]HACK%f[%W].*", group = "MiniHipatternsHack" },
@@ -147,58 +173,19 @@ return {
 					hsla_color = {
 						pattern = "hsla%(%s*[%d%.]+%s*,%s*[%d%.]+%%?%s*,%s*[%d%.]+%%?%s*,%s*[%d%.]+%s*%)",
 						group = function(_, match)
-							-- Extract HSL values from the match (ignore alpha)
 							local h, s, l = match:match("hsla%(%s*([%d%.]+)%s*,%s*([%d%.]+)%%?%s*,%s*([%d%.]+)%%?%s*,")
 							h, s, l = tonumber(h), tonumber(s), tonumber(l)
 
-							if not h or not s or not l then
-								return nil
-							end
+							if not h or not s or not l then return nil end
 
-							-- Normalize values
-							h = h % 360 -- Hue wraps around
-							s = s / 100 -- Convert percentage to 0-1
-							l = l / 100 -- Convert percentage to 0-1
+							h = h % 360
+							s = s / 100
+							l = l / 100
 
-							-- Clamp values
-							if s < 0 or s > 1 or l < 0 or l > 1 then
-								return nil
-							end
+							if s < 0 or s > 1 or l < 0 or l > 1 then return nil end
 
-							-- Convert HSL to RGB
-							local r, g, b
-							if s == 0 then
-								-- Achromatic (gray)
-								r, g, b = l, l, l
-							else
-								local function hue_to_rgb(p, q, t)
-									if t < 0 then
-										t = t + 1
-									end
-									if t > 1 then
-										t = t - 1
-									end
-									if t < 1 / 6 then
-										return p + (q - p) * 6 * t
-									end
-									if t < 1 / 2 then
-										return q
-									end
-									if t < 2 / 3 then
-										return p + (q - p) * (2 / 3 - t) * 6
-									end
-									return p
-								end
+							local r, g, b = hsl_to_rgb(h, s, l)
 
-								local q = l < 0.5 and l * (1 + s) or l + s - l * s
-								local p = 2 * l - q
-
-								r = hue_to_rgb(p, q, h / 360 + 1 / 3)
-								g = hue_to_rgb(p, q, h / 360)
-								b = hue_to_rgb(p, q, h / 360 - 1 / 3)
-							end
-
-							-- Convert to 0-255 range and create hex
 							local hex = string.format(
 								"#%02x%02x%02x",
 								math.floor(r * 255 + 0.5),
