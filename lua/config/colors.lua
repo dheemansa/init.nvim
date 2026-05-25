@@ -1,6 +1,24 @@
 -- colors.lua
 local M = {}
 
+M.lualine_colors = {
+	black = "#161616", -- base00
+	white = "#ffffff", -- base06
+	red = "#ee5396", -- base10
+	green = "#1fad58", -- base13
+	blue = "#3c72cf", -- base09
+	cyan = "#3ddbd9", -- base08
+	text_blue = "#a9b1d6",
+	yellow = "#be95ff", -- base14
+	purple = "#ff7eb6", -- base12
+	orange = "#82cfff", -- base15
+	gray = "#525252", -- base03 (blended)
+	darkgray = "#262626", -- base01 (blended)
+	lightgray = "#393939", -- base02 (blended)
+	inactivegray = "#6f6f6f", -- base04 (blended)
+	none = "none",
+}
+
 function M.setup(opts)
 	opts = opts or {}
 	local transparent = opts.transparent or false
@@ -11,7 +29,9 @@ function M.setup(opts)
 	local function set_transparent(group)
 		local hl = vim.api.nvim_get_hl(0, { name = group }) or {}
 		local new_hl = vim.deepcopy(hl)
+		---@diagnostic disable-next-line: assign-type-mismatch
 		new_hl.bg = "none"
+		---@diagnostic disable-next-line: param-type-mismatch
 		vim.api.nvim_set_hl(0, group, new_hl)
 	end
 

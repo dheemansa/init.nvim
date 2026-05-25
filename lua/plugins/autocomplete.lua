@@ -12,7 +12,6 @@ return {
 		-- build = 'nix run .#build-plugin',
 
 		---@module 'blink.cmp'
-		---@type blink.cmp.Config
 		opts = {
 			-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
 			-- 'super-tab' for mappings similar to vscode (tab to accept)
@@ -26,7 +25,7 @@ return {
 			-- C-k: Toggle signature help (if signature.enabled = true)
 			--
 			-- See :h blink-cmp-config-keymap for defining your own keymap
-            
+
             -- stylua: ignore
 			keymap = {
 				preset = "default",
@@ -55,7 +54,6 @@ return {
 				-- Display a preview of the selected item on the current line
 				ghost_text = { enabled = true },
 				menu = {
-
 					border = "rounded",
 					draw = {
 						columns = {

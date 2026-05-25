@@ -6,12 +6,14 @@ return {
 		opts = {
 			formatters_by_ft = {
 				lua = { "stylua" },
-				python = { "ruff_format", "black", stop_after_first = true },
+				python = { "ruff_format" },
 				toml = { "taplo" },
 				markdown = { "prettier" },
 				css = { "prettier" },
 				json = { "prettier_json" },
 				jsonc = { "prettier_json" },
+				c = { "clang_format" },
+				cpp = { "clang_format" },
 			},
 
 			formatters = {
@@ -19,7 +21,7 @@ return {
                     -- stylua: ignore
 					append_args = {
 						"--prose-wrap", "always",
-						"--print-width", "100",
+						"--print-width", "120",
 						"--tab-width", "4",
 						"--use-tabs", "false",
 					},

@@ -36,6 +36,11 @@ return {
 				},
 			})
 
+			vim.lsp.config("qmlls", {
+				filetypes = { "qml" },
+				cmd = { "qmlls", "-E" },
+			})
+
 			vim.lsp.config("pyright", {
 				settings = {
 					python = {
@@ -48,6 +53,8 @@ return {
 
 			vim.lsp.enable("lua_ls")
 			vim.lsp.enable("pyright")
+			vim.lsp.enable("clangd")
+			vim.lsp.enable("qmlls")
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(event)

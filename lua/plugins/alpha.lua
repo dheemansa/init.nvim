@@ -96,10 +96,11 @@ return {
 		vim.api.nvim_create_autocmd("User", {
 			pattern = "VeryLazy",
 			callback = vim.schedule_wrap(function()
-				local stats = require("lazy").stats()
-				local ms = math.floor(stats.startuptime * 100 + 0.5) / 100
+				---@diagnostic disable-next-line: different-requires
+				local lazy_stats = require("lazy").stats()
+				local ms = math.floor(lazy_stats.startuptime * 100 + 0.5) / 100
 				dashboard.section.footer.val =
-					{ "⚡ Loaded " .. stats.loaded .. "/" .. stats.count .. " plugins in " .. ms .. "ms" }
+					{ "⚡ Loaded " .. lazy_stats.loaded .. "/" .. lazy_stats.count .. " plugins in " .. ms .. "ms" }
 				vim.cmd("AlphaRedraw")
 			end),
 		})

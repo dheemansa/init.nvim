@@ -252,7 +252,7 @@ end
 -- Todo management functions
 local function generate_todo_id()
 	-- Use timestamp with higher precision and random component
-	return string.format("%d_%d_%d", os.time(), vim.loop.hrtime(), math.random(10000, 99999))
+	return string.format("%d_%d_%d", os.time(), vim.uv.hrtime(), math.random(10000, 99999))
 end
 
 -- Public API
@@ -364,7 +364,7 @@ function M.display(max_items)
 	local lines = {}
 	local shown = 0
 
-	for i, todo in ipairs(todos) do
+	for _, todo in ipairs(todos) do
 		if shown >= max_items then
 			local remaining = #todos - shown
 			table.insert(lines, string.format("... and %d more", remaining))
@@ -441,7 +441,7 @@ local function build_menu_lines()
 	if #todos == 0 then
 		table.insert(lines, "✨ No tasks - press 'a' to add one")
 	else
-		for i, todo in ipairs(todos) do
+		for _, todo in ipairs(todos) do
 			local icon = todo.done and "[✓]" or "[ ]"
 			local text = truncate_text(todo.text, M.config.menu_width - 10, M.config.menu_width - 15)
 			local time_info = ""
@@ -484,7 +484,10 @@ local function refresh_menu_content()
 		-- Highlight current line if we have tasks
 		local stats_lines = M.config.show_stats and 2 or 0
 		if #todos > 0 and current_menu.current_line > stats_lines then
-			vim.api.nvim_buf_add_highlight(current_menu.buf, -1, "Visual", current_menu.current_line - 1, 0, -1)
+			local ns_id = vim.api.nvim_create_namespace("todo_menu_hl")
+			vim.api.nvim_buf_set_extmark(current_menu.buf, ns_id, current_menu.current_line - 1, 0, {
+				line_hl_group = "Visual",
+			})
 		end
 	end
 
@@ -567,7 +570,9 @@ local function setup_menu_keymaps(buf)
 	map("a", function()
 		vim.ui.input({ prompt = "New task: " }, function(input)
 			if input and M.add(input) then
-				current_menu.current_line = (M.config.show_stats and 2 or 0) + 1
+				if current_menu then
+					current_menu.current_line = (M.config.show_stats and 2 or 0) + 1
+				end
 				refresh_menu_content()
 				log("Task added successfully!")
 			end
@@ -599,10 +604,12 @@ local function setup_menu_keymaps(buf)
 
 			if should_delete and M.remove(task_idx) then
 				local stats_lines = M.config.show_stats and 2 or 0
-				if current_menu.current_line > #todos + stats_lines and #todos > 0 then
-					current_menu.current_line = #todos + stats_lines
-				elseif #todos == 0 then
-					current_menu.current_line = 1
+				if current_menu then
+					if current_menu.current_line > #todos + stats_lines and #todos > 0 then
+						current_menu.current_line = #todos + stats_lines
+					elseif #todos == 0 then
+						current_menu.current_line = 1
+					end
 				end
 				refresh_menu_content()
 				log("Task deleted")
@@ -640,7 +647,9 @@ local function setup_menu_keymaps(buf)
 			if should_delete then
 				todos = M.list("pending")
 				save_todos()
-				current_menu.current_line = 1
+				if current_menu then
+					current_menu.current_line = 1
+				end
 				refresh_menu_content()
 				log(string.format("Deleted %d completed tasks", #completed))
 			end
@@ -694,7 +703,12 @@ function M.menu()
 
 	-- Highlight current line
 	if #todos > 0 and current_menu.current_line > stats_lines then
-		vim.api.nvim_buf_add_highlight(buf, -1, "Visual", current_menu.current_line - 1, 0, -1)
+		local ns_id = vim.api.nvim_create_namespace("todo_menu_hl")
+		vim.api.nvim_buf_set_extmark(buf, ns_id, current_menu.current_line - 1, 0, {
+			end_row = current_menu.current_line - 1,
+			hl_group = "Visual",
+			hl_eol = true,
+		})
 	end
 
 	-- Setup key mappings
