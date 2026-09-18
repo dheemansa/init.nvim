@@ -19,8 +19,8 @@ keymap("n", "<C-j>", ":m .+1<CR>==", { desc = "Move current line down", silent =
 --keymap("n", "<leader>k", ":m .-2<CR>==", { desc = "Move current line up", silent = true })
 keymap("n", "<C-k>", ":m .-2<CR>==", { desc = "Move current line up", silent = true })
 
-keymap("n", "<tab>", ":bnext<CR>", { desc = "Next buffer", silent = true })
-keymap("n", "<leader><tab>", ":bprev<CR>", { desc = "Previous buffer", silent = true })
+keymap("n", "<C-l>", ":bnext<CR>", { desc = "Next buffer", silent = true })
+keymap("n", "<C-h>", ":bprev<CR>", { desc = "Previous buffer", silent = true })
 
 keymap(
 	"n",
