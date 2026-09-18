@@ -4,14 +4,14 @@ return {
 		event = { "BufReadPost", "BufNewFile" },
 		cmd = { "TSInstall", "TSBufEnable", "TSModuleInfo" },
 		build = ":TSUpdate",
-		branch = "main", -- Using the new main branch
+		branch = "main",
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter-textobjects",
 		},
 		config = function()
 			local ts = require("nvim-treesitter")
 
-			-- 1. Install parsers manually instead of ensure_installed
+			-- Install parsers manually instead of ensure_installed
 			ts.install({
 				"lua",
 				"vim",
@@ -23,7 +23,7 @@ return {
 				"json",
 				"markdown",
 				"bash",
-				"query", -- Good to have for textobjects/custom queries
+				"query",
 			})
 
 			-- 2. Setup Highlighting using Neovim's built-in API

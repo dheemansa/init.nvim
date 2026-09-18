@@ -1,4 +1,3 @@
 return {
-	{ "lewis6991/gitsigns.nvim", event = "BufReadPost"
- },
+	{ "lewis6991/gitsigns.nvim", event = "BufReadPost" },
 }
