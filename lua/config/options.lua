@@ -21,6 +21,7 @@ vim.opt.sidescrolloff = 8
 vim.schedule(function()
 	vim.o.clipboard = "unnamedplus"
 end)
+
 -- Indentation settings
 vim.opt.tabstop = 4 -- Number of spaces a <Tab> counts for
 vim.opt.shiftwidth = 4 -- Number of spaces used for each step of (auto)indent
@@ -108,5 +109,33 @@ vim.api.nvim_create_autocmd("VimLeave", {
 		if vim.fn.filereadable(log) == 1 then
 			vim.fn.delete(log)
 		end
+	end,
+})
+
+-- Default to inline preview
+vim.opt.inccommand = "nosplit"
+
+local group = vim.api.nvim_create_augroup("DynamicInccommand", { clear = true })
+
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+	group = group,
+	pattern = ":",
+	callback = function()
+		local target = vim.fn.getcmdline():match("^%%s") and "split" or "nosplit"
+		if vim.o.inccommand ~= target then
+			pcall(function()
+				vim.o.inccommand = target
+			end)
+		end
+	end,
+})
+
+vim.api.nvim_create_autocmd("CmdlineLeave", {
+	group = group,
+	pattern = ":",
+	callback = function()
+		vim.schedule(function()
+			vim.o.inccommand = "nosplit"
+		end)
 	end,
 })
