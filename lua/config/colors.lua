@@ -1,7 +1,7 @@
 -- colors.lua
 local M = {}
 
-M.lualine_colors = {
+local lualine_colors = {
 	black = "#161616", -- base00
 	white = "#ffffff", -- base06
 	red = "#ee5396", -- base10
@@ -19,8 +19,42 @@ M.lualine_colors = {
 	none = "none",
 }
 
+M.lualine_custom_theme = {
+	normal = {
+		a = { bg = lualine_colors.blue, fg = lualine_colors.black, gui = "bold" },
+		b = { bg = lualine_colors.lightgray, fg = lualine_colors.blue },
+		c = { bg = lualine_colors.none, fg = lualine_colors.text_blue },
+	},
+	insert = {
+		a = { bg = lualine_colors.purple, fg = lualine_colors.black, gui = "bold" },
+		b = { bg = lualine_colors.lightgray, fg = lualine_colors.purple },
+		c = { bg = lualine_colors.none, fg = lualine_colors.text_blue },
+	},
+	visual = {
+		a = { bg = lualine_colors.yellow, fg = lualine_colors.black, gui = "bold" },
+		b = { bg = lualine_colors.lightgray, fg = lualine_colors.yellow },
+		c = { bg = lualine_colors.none, fg = lualine_colors.text_blue },
+	},
+	replace = {
+		a = { bg = lualine_colors.red, fg = lualine_colors.black, gui = "bold" },
+		b = { bg = lualine_colors.lightgray, fg = lualine_colors.red },
+		c = { bg = lualine_colors.none, fg = lualine_colors.text_blue },
+	},
+	command = {
+		a = { bg = lualine_colors.green, fg = lualine_colors.black, gui = "bold" },
+		b = { bg = lualine_colors.lightgray, fg = lualine_colors.green },
+		c = { bg = lualine_colors.none, fg = lualine_colors.text_blue },
+	},
+	inactive = {
+		a = { bg = lualine_colors.darkgray, fg = lualine_colors.inactivegray, gui = "bold" },
+		b = { bg = lualine_colors.darkgray, fg = lualine_colors.inactivegray },
+		c = { bg = lualine_colors.none, fg = lualine_colors.inactivegray },
+	},
+}
+
 function M.setup(opts)
 	opts = opts or {}
+	M.use_custom_lualine_theme = opts.use_custom_lualine_theme ~= false
 	local transparent = opts.transparent or false
 	local scheme = opts.colorscheme or "tokyonight"
 	local fallback_scheme = "habamax"
