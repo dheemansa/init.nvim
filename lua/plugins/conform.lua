@@ -14,34 +14,12 @@ return {
 				jsonc = { "prettier_json" },
 				c = { "clang_format" },
 				cpp = { "clang_format" },
-			},
-
-			formatters = {
-				prettier = {
-                    -- stylua: ignore
-					append_args = {
-						"--prose-wrap", "always",
-						"--print-width", "120",
-						"--tab-width", "4",
-						"--use-tabs", "false",
-					},
-				},
-				prettier_json = {
-					command = "prettier",
-                    -- stylua: ignore
-                    append_args = {
-                        "--prose-wrap", "always",
-                        "--print-width", "100",
-                        "--tab-width", "4",
-                        "--use-tabs", "false",
-                        "--trailing-comma", "none",
-                    },
-				},
+				sh = { "shfmt" },
 			},
 
 			format_on_save = {
 				-- These options will be passed to conform.format()
-				timeout_ms = 5000,
+				timeout_ms = 500,
 				lsp_format = "fallback",
 			},
 			notify_no_formatters = true,
