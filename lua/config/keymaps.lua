@@ -47,25 +47,37 @@ keymap("n", "grr", "<cmd>Telescope lsp_references<cr>", { desc = "Lsp references
 
 keymap({ "n", "t" }, "<A-i>", "<cmd>Floaterminal<cr>", { desc = "Open/Close Floating  Terminal" })
 
+-- Use esc to return to Normal mode in terminal
+keymap("t", "<Esc>", "<C-\\><C-n>")
+
 -- Alpha dashboard
 --keymap("n", "<leader>a", "<cmd>Alpha<cr>", { desc = "Open dashboard" })
 
 -- Yazi file manager
 keymap("n", "<leader>e", "<cmd>Yazi<CR>", { desc = "Open Yazi file manager" })
 
--- Split creation
-vim.keymap.set("n", "<A-v>", ":vsplit<CR>", { noremap = true, silent = true, desc = "Vertical Split" })
+keymap("n", "<leader>;", function()
+	local line = vim.api.nvim_get_current_line()
+	if line:match(";%s*$") then
+		vim.api.nvim_set_current_line((line:gsub(";%s*$", "")))
+	else
+		vim.api.nvim_set_current_line(line .. ";")
+	end
+end, { desc = "Toggle semicolon at end of line" })
 
-vim.keymap.set("n", "<A-s>", ":split<CR>", { noremap = true, silent = true, desc = "Horizontal Split" })
+-- Split creation
+keymap("n", "<A-v>", ":vsplit<CR>", { noremap = true, silent = true, desc = "Vertical Split" })
+
+keymap("n", "<A-s>", ":split<CR>", { noremap = true, silent = true, desc = "Horizontal Split" })
 
 -- Split navigation
-vim.keymap.set("n", "<A-h>", "<C-w>h", { noremap = true, silent = true, desc = "Move to left split" })
+keymap("n", "<A-h>", "<C-w>h", { noremap = true, silent = true, desc = "Move to left split" })
 
-vim.keymap.set("n", "<A-j>", "<C-w>j", { noremap = true, silent = true, desc = "Move to below split" })
+keymap("n", "<A-j>", "<C-w>j", { noremap = true, silent = true, desc = "Move to below split" })
 
-vim.keymap.set("n", "<A-k>", "<C-w>k", { noremap = true, silent = true, desc = "Move to above split" })
+keymap("n", "<A-k>", "<C-w>k", { noremap = true, silent = true, desc = "Move to above split" })
 
-vim.keymap.set("n", "<A-l>", "<C-w>l", { noremap = true, silent = true, desc = "Move to right split" })
+keymap("n", "<A-l>", "<C-w>l", { noremap = true, silent = true, desc = "Move to right split" })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "TelescopePrompt",
