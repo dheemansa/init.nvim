@@ -42,10 +42,10 @@ return {
 
 			return {
 				highlighters = {
-					fixme = { pattern = "%s*()%f[%w]FIXME%f[%W].*", group = "MiniHipatternsFixme" },
-					hack = { pattern = "%s*()%f[%w]HACK%f[%W].*", group = "MiniHipatternsHack" },
-					todo = { pattern = "%s*()%f[%w]TODO%f[%W].*", group = "MiniHipatternsTodo" },
-					note = { pattern = "%s*()%f[%w]NOTE%f[%W].*", group = "MiniHipatternsNote" },
+					fixme = { pattern = "FIXME", group = "MiniHipatternsFixme" },
+					hack = { pattern = "HACK", group = "MiniHipatternsHack" },
+					todo = { pattern = "TODO", group = "MiniHipatternsTodo" },
+					note = { pattern = "NOTE", group = "MiniHipatternsNote" },
 
 					-- Highlight hex colors
 					hex_color = hipatterns.gen_highlighter.hex_color(),
